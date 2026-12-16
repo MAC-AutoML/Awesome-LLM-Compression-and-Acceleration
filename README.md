@@ -63,7 +63,7 @@ python3 tools/model.py --batch 32 --context 1024 --draft 4
 python3 -m unittest discover -s tests
 ```
 
-The first command checks citation keys and table structure and recomputes selected comparisons. The second estimates an idealized verification boundary for a dense model. With the defaults in supplementary Eq. (S1), the critical batch at zero context is **31.2** and the asymptote is **3,927 tokens**. Draft cost, acceptance, capacity and scheduling also matter for observed speedups.
+The first command checks citation keys and table structure and recomputes selected comparisons. The second estimates an idealized verification boundary for a dense model. With the defaults in supplementary Eq. (S1), the critical batch at zero context is **31.2** and the asymptote is **3,927 tokens**. A [precision note](data/README.md) explains the small difference from the Fig. 8b curve. Draft cost, acceptance, capacity and scheduling also matter for observed speedups.
 
 | Resource | What it contains |
 |:--|:--|

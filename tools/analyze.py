@@ -80,6 +80,8 @@ def main():
     for draft in (2, 4):
         batch, context = crossover(0, draft)
         print(f'8b  γ={draft} · critical batch at zero context {batch:.2f} / asymptote {context:.1f} tokens')
+        intercept, asymptote = crossover(0, draft, gflop=16.0)
+        print(f'    Fig. 8b curve fit (inferred, 16.00 GFLOP)   {intercept:.3f} / {asymptote:.1f} tokens')
     for task, gain in gains():
         print(f'9a  {task}   +{gain:.1f} pp retention')
 

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Model Compression and Inference Acceleration for Large Language Models: A Survey</title>
 <meta name="description" content="Explore 220 references, original figures and quantitative evidence on efficient large language model inference.">
-<link rel="icon" href="site/stack.svg"><link rel="stylesheet" href="site/style.css">
-<script defer src="site/data.js"></script><script defer src="site/app.js"></script>
+<link rel="icon" href="site/stack.svg"><link rel="stylesheet" href="site/style.css?v=2">
+<script defer src="site/data.js?v=2"></script><script defer src="site/app.js?v=2"></script>
 </head>
 <body>
 <header><nav>
@@ -45,13 +45,15 @@
 <h2>When does verification become compute-bound?</h2>
 <p>Llama-3.1-8B · BF16 · A100 80 GB · 312 TFLOP/s · 2.0 TB/s</p>
 <div class="calc"><div>
+<label for="basis">Compute per position</label>
+<select id="basis"><option value="limits">Eq. S1 · 16.06 GFLOP</option><option value="fit">Plot fit · 16.00 GFLOP</option></select>
 <label for="draft">Draft tokens γ</label><select id="draft"><option>2</option><option selected>4</option></select>
 <label for="context">Context length <output id="tokens"></output></label>
 <input type="range" min="0" max="5120" value="1024" step="1" id="context">
 <label for="batch">Batch size <output id="requests"></output></label>
 <input type="range" min="1" max="160" value="32" id="batch">
 </div><aside aria-live="polite"><div class="over">Critical batch size</div><b id="boundary"></b><strong id="regime"></strong><span id="limit"></span></aside></div>
-<p>One weight read per pass, 16.06 GB of weights, 16.06 GFLOP per position and 128 KiB of KV per token. This boundary excludes capacity, draft cost and acceptance. A bandwidth-bound pass alone does not guarantee a net speedup. <a href="https://github.com/MAC-AutoML/Awesome-LLM-Compression-and-Acceleration/tree/main/tools">Python model ↗</a></p>
+<p>One weight read per pass, 16.06 GB of weights and 128 KiB of KV per token. The default uses the approximate compute in the supplement. The optional 16.00 GFLOP fit is inferred from Fig. 8b. Both give roughly 31 requests at zero context and a 3.9K-token asymptote for γ = 4. This boundary excludes capacity, draft cost and acceptance. A bandwidth-bound pass alone does not guarantee a net speedup. <a href="https://github.com/MAC-AutoML/Awesome-LLM-Compression-and-Acceleration/tree/main/tools">Python model ↗</a></p>
 </div></section>
 <section id="library"><div class="wrap">
 <div class="over">04 &nbsp; / &nbsp; Reading room</div>

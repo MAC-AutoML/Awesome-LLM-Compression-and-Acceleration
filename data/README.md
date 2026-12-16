@@ -19,3 +19,13 @@
 - **Fig. 9b.** Quest is measured against full KV at each precision. The KIVI conflict example uses approximate scores of 35 and 32. It is distinct from the precise 34.97 in Fig. 6b.
 
 The tables document the survey's evidence. They do not reproduce model training or inference runs. Some figure elements are illustrative or unlabeled. See the original [figures](../guide/figures.md) for the complete visual record.
+
+## Fig. 8b precision note
+
+The default calculation uses Supplementary Eq. (S1) with 16.06 GB of weights and approximately 16.06 GFLOP per position. For four draft tokens this gives a critical batch of 31.20 at zero context and an asymptote of 3,927.2 tokens.
+
+The original vector curves have zero-context intercepts of about 31.32 and 52.20 for four and two draft tokens. Holding the other parameters fixed, **16.00 GFLOP per position** fits these curves to within 0.04 batch units at the visible vector vertices. This value is inferred from the artwork. It gives 31.317 and 3,912.5 tokens for four draft tokens. Both calculations agree with the survey's rounded values of about 31 and 3.9K.
+
+To compare both, run `python3 tools/model.py --context 0 --draft 4` with and without `--gflop 16.00`. The website labels the fitted option separately.
+
+Fig. 5b also labels MiniLLM's SelfInst score of 23.2. The paired CSV omits this single score because the corresponding SFT bar has no printed value.

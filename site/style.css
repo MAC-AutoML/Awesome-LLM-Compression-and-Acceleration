@@ -38,7 +38,7 @@ p,#count,.paper small{color:#486174}
 .scroller{overflow:auto;max-height:480px}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
 td,th{padding:12px 16px;min-width:100px}th{position:sticky;top:0;background:var(--ink);color:white}tr:nth-child(even){background:var(--paper)}td:first-child{font-weight:600}
 .calc{align-items:stretch;gap:0}.calc>div,aside{width:50%;padding:32px}
-label{display:block;font-weight:600}#draft{margin:7px 0 20px;min-width:100px}
+label{display:block;font-weight:600}#basis,#draft{max-width:100%;margin:7px 0 20px;min-width:100px}
 output{float:right;color:var(--teal)}
 aside{background:var(--ink);color:white;display:grid;align-content:center;gap:12px}
 aside b{font:bold 50px/1.15 var(--serif)}aside strong{color:#fec276;font-size:20px}

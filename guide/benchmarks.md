@@ -4,7 +4,7 @@
 
 Each row is a within-study comparison or a juxtaposition of reported settings. Read the workload and baseline before comparing magnitudes. The survey did not rerun the original training or inference experiments.
 
-S1 and S2 refer to the supplementary tables. ScienceQA NAT means natural science. TXT and IMG refer to text and image contexts and may overlap. Use the S1 note for precise losses. LayerSkip uses ratios of mean time per token. Throughput is a separate measurement. ECHO’s 14.4% gain rounds to 1.14×. For InfLLM-V2 the two scopes use different settings. Figure 8b is a calculation in [model.py](../tools/model.py).
+S1 and S2 refer to the supplementary tables. MiniLLM scores 23.2 ROUGE-L on SelfInst in Fig. 5b. ScienceQA NAT means natural science. TXT and IMG refer to text and image contexts and may overlap. Use the S1 note for precise losses. LayerSkip uses ratios of mean time per token. Throughput is a separate measurement. ECHO’s 14.4% gain rounds to 1.14×. For InfLLM-V2 the two scopes use different settings. Figure 8b is a calculation in [model.py](../tools/model.py).
 
 ## Figure 5
 
@@ -99,7 +99,7 @@ S1 and S2 refer to the supplementary tables. ScienceQA NAT means natural science
 
 [12 plotted MagicDec points](../data/magicdec.csv) · [Verification model and assumptions](../tools/README.md)
 
-In Fig. 8a the measured system uses eight A100s and two draft tokens. Fig. 8b models BF16 verification on one A100 with two or four draft tokens.
+In Fig. 8a the measured system uses eight A100s and two draft tokens. Fig. 8b models BF16 verification on one A100 with two or four draft tokens. See the [precision note](../data/README.md) for the small difference between the plotted curve and the S1 parameter approximation.
 
 ## Figure 9
 

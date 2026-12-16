@@ -33,7 +33,7 @@ showFigure(0);
 
 const modes = ['Fig. 5 · Compression','Fig. 6 · Acceleration','Fig. 7 · Serving','Fig. 8a · MagicDec','Fig. 9a · Retention','Fig. 9b · Joint results','Table S2 · Interactions'];
 const notes = [
-  'NAT means natural science. TXT and IMG refer to potentially overlapping contexts. Use the full-precision S1 note for Q-VLM losses.',
+  'MiniLLM scores 23.2 ROUGE-L on SelfInst in Fig. 5b. NAT means natural science. TXT and IMG refer to potentially overlapping contexts. Use the full-precision S1 note for Q-VLM losses.',
   'LayerSkip speedups use mean time per token against same-size AR models trained without LayerSkip. Throughput is reported separately.',
   'InfLLM-V2 uses different settings. ECHO gains 14.4% over EAGLE-3, or 1.14× after rounding.',
   'Llama-2-7B-32K · 8 × A100 · two draft tokens. Points read from the plotted series to two decimals. S1 gives 0.94× and 1.60× at batch 128.',
@@ -86,7 +86,7 @@ window.addEventListener('load',route);
 document.querySelector('a[href="#interactions"]').onclick=()=>{evidence(6);$('evidence').scrollIntoView();};
 
 function calculate() {
-  const [initial,limit] = DATA.limits[$('draft').value];
+  const [initial,limit] = DATA[$('basis').value][$('draft').value];
   const context = Number($('context').value), batch = Number($('batch').value);
   const boundary = context < limit ? initial / (1-context/limit) : Infinity;
   $('tokens').textContent=context+' tokens';
@@ -95,7 +95,7 @@ function calculate() {
   $('regime').textContent=(batch>boundary?'Compute':'Memory bandwidth')+' limits verification';
   $('limit').textContent='Context asymptote · '+limit.toFixed(1)+' tokens';
 }
-for(const k of ['draft','context','batch']) $(k).oninput=calculate;
+for(const k of ['basis','draft','context','batch']) $(k).oninput=calculate;
 calculate();
 
 let page=0;

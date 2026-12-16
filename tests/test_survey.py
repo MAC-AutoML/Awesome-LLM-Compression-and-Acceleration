@@ -84,7 +84,14 @@ class SurveyChecks(unittest.TestCase):
             self.assertEqual(analyze.rows(table), data[table])
         for d in (2, 4):
             self.assertEqual(list(model.crossover(0, d)), data['limits'][str(d)])
+            self.assertEqual(list(model.crossover(0, d, gflop=16.0)), data['fit'][str(d)])
         for lang in ['en', 'zh']:
             self.assertEqual(len(data['figures'][lang]), 10)
             for n in range(1, 11):
                 self.assertTrue((analyze.ROOT / 'assets' / lang / f'fig{n:02d}.png').is_file())
+
+    def test_plotted_curve_approximation(self):
+        for draft, n, observed in [(4, 0, 31.317), (4, 1560.62, 52.096),
+                                    (4, 3140.38, 158.662), (2, 0, 52.195),
+                                    (2, 1266.14, 113.303)]:
+            self.assertAlmostEqual(model.crossover(n, draft, gflop=16.0)[0], observed, delta=0.04)
