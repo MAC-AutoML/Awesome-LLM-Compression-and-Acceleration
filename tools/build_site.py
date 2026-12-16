@@ -12,7 +12,14 @@ def build():
     data = {key: rows(key) for key in ('references', 'benchmarks', 'interactions', 'retention', 'magicdec')}
     data['topics'] = [label for _, label in TOPICS]
     data['figures'] = {}
+    data['abstracts'] = {}
     for language, suffix in [('en', ''), ('zh', '_zh')]:
+        readme = (ROOT / f'README{suffix}.md').read_text(encoding='utf-8')
+        # Keep the two full abstracts identical to those displayed on GitHub.
+        abstracts = re.findall(r'<summary>[^\n]*📄[^\n]*</summary>\s*(.*?)\s*</details>', readme, re.S)
+        if len(abstracts) != 1 or not abstracts[0]:
+            raise ValueError(f'Expected one abstract in README{suffix}.md')
+        data['abstracts'][language] = abstracts[0]
         gallery = (ROOT / 'guide' / f'figures{suffix}.md').read_text(encoding='utf-8')
         titles = re.findall(r'^\*\*(.*?)\*\*', gallery, re.M)
         if len(titles) != 10:

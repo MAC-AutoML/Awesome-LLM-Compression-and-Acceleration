@@ -4,7 +4,7 @@
 
 | File | Coverage | Reading convention |
 |---|---|---|
-| [references.csv](references.csv) | 220 main references, including all 43 supplementary references | `id` is the English main number, `zh_id` is the Chinese main number and `supp_id` is blank if absent from the supplement. Xia and Zhou appear in opposite order at 69 and 70. |
+| [references.csv](references.csv) | 220 main references, including all 43 supplementary references | `id` is the English main number, `zh_id` is the Chinese main number and `supp_id` is blank if absent from the supplement. The English and Chinese main texts share the same numbering, including Xia [69] and Zhou [70]. |
 | [references.bib](references.bib) | Cited entries in English order | Use citation keys to join files. The IEEE bibliography style control is excluded. |
 | [benchmarks.csv](benchmarks.csv) | 66 selected comparisons | `location` identifies the figure, section or supplementary table. A and B can be different scopes or workloads. Count comparisons, not independent experiments. |
 | [magicdec.csv](magicdec.csv) | Fig. 8a, MagicDec, Llama-2-7B-32K, eight A100s, two draft tokens | The 12 plotted points were read from the vector paths to two decimals. Table S1 directly supplies two of these values at batch 128. |

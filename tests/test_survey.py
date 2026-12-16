@@ -70,8 +70,9 @@ class SurveyChecks(unittest.TestCase):
 
     def test_reference_order(self):
         refs = analyze.rows('references')
-        self.assertEqual([(r['id'], r['zh_id']) for r in refs if r['id'] != r['zh_id']],
-                         [('69', '70'), ('70', '69')])
+        self.assertTrue(all(r['id'] == r['zh_id'] for r in refs))
+        self.assertEqual([r['key'] for r in refs[68:70]],
+                         ['xia2024speculative', 'zhou2024efficientinference'])
         self.assertEqual(refs[70]['key'], 'wang2024modelcompression')
         self.assertEqual(sum('Prior surveys' in r['sections'] for r in refs), 15)
         self.assertNotIn('Serving systems', next(r for r in refs if r['key'] == 'wang2024q')['sections'])
@@ -86,6 +87,10 @@ class SurveyChecks(unittest.TestCase):
             self.assertEqual(list(model.crossover(0, d)), data['limits'][str(d)])
             self.assertEqual(list(model.crossover(0, d, gflop=16.0)), data['fit'][str(d)])
         for lang in ['en', 'zh']:
+            readme = 'README_zh.md' if lang == 'zh' else 'README.md'
+            abstract = data['abstracts'][lang]
+            self.assertTrue(abstract.strip())
+            self.assertEqual((analyze.ROOT / readme).read_text(encoding='utf-8').count(abstract), 1)
             self.assertEqual(len(data['figures'][lang]), 10)
             for n in range(1, 11):
                 self.assertTrue((analyze.ROOT / 'assets' / lang / f'fig{n:02d}.png').is_file())

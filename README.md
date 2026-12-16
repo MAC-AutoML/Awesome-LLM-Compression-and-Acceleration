@@ -8,9 +8,22 @@
 <a href="tools/README.md"><img width="24%" src="site/nav3.svg" alt="Cost model"></a>
 </div>
 
-## 🧭 01　How the field evolved
+## 🧭 01　Three questions for efficient LLM deployment
 
-What should you optimize first when a model fits in memory but responds too slowly? A short request may spend most of its time reading weights. A long prompt or a larger batch can move the bottleneck to the KV cache. This companion connects **nine method families** with the serving systems that turn local savings into end-to-end gains.
+Shared weights account for most static costs. Sequential decoding and a growing KV cache drive the cost of each request. The survey connects **five model compression families** and **four inference acceleration families** through a common model of request latency and memory use.
+
+| Question | Where to look |
+|:--|:--|
+| **Q1**　When should practitioners choose model compression or inference acceleration? | [Profile the bottleneck across workloads](guide/boundaries.md) · [Figs. 7–8](guide/benchmarks.md#figure-7) |
+| **Q2**　How can they preserve key capabilities? | [Check reasoning, recall and vision separately](guide/quality.md) · [Fig. 9a](guide/benchmarks.md#figure-9) |
+| **Q3**　How can they combine methods to improve end-to-end efficiency? | [Compare reported and inferred interactions](guide/interactions.md) · [Table S2 data](data/interactions.csv) |
+
+<details>
+<summary><b>📄 Read the full abstract</b></summary>
+
+As large language models (LLMs) scale, multimodal contexts and reasoning chains grow longer. Shared weights dominate static costs, while sequential decoding and growing key-value (KV) caches drive per-request costs. To lower these costs, model compression reduces weight storage or computation offline, while inference acceleration cuts computation and memory traffic at runtime. Most surveys treat the two paradigms separately. Even those covering both offer limited guidance on three questions. When should practitioners choose model compression or inference acceleration? How can they preserve key capabilities? How can they combine methods to improve end-to-end efficiency? To answer these questions, we survey both paradigms from a unified deployment perspective. First, we develop a request-level latency and memory framework linking serving systems to nine method families: quantization, pruning, distillation, low-rank decomposition, efficient architectures, prompt and visual-token compression, KV-cache optimization, speculative decoding, and adaptive computation. Drawing on text and multimodal benchmarks, we show how architecture, batch size, context length, and modality shift bottlenecks and affect end-to-end gains. Second, we explain why stable averages can mask sharp declines in multi-step reasoning, long-range recall, and visual perception. We review safeguards including sensitive-unit protection, nonuniform budget allocation at six levels, error repair, exact verification, and fine-grained testing. Third, we synthesize reported results and mechanism-based assessments in an interaction matrix showing when combinations may amplify speedups, restore accuracy, yield diminishing returns, compound errors, or cause system conflicts. Finally, we derive a four-step deployment workflow for five serving scenarios and outline four open research directions.
+
+</details>
 
 [![Figure 1. The evolution of model compression, inference acceleration and serving systems](assets/en/fig01.png)](guide/figures.md)
 
@@ -39,7 +52,25 @@ Each project has its own license and hardware requirements.
 
 ## 🚀 02　From bottleneck to deployment
 
-Use Fig. 10 to choose where to intervene, then check Fig. 9 for interactions and quality risks.
+Start with the [deployment workflow](guide/deployment.md) for your workload. **Profile** memory and latency, **test** the skills most at risk, **combine** methods and measure their overhead, then **monitor** the deployment and repeat when the workload shifts.
+
+| Serving scenario | What to measure first | What to check after optimization |
+|:--|:--|:--|
+| Small interactive batches | Time spent reading weights | Multi-step reasoning and calibration |
+| Large batches with short contexts | Decode compute | Accuracy and tail latency |
+| Long contexts and reasoning | KV memory and decoding steps | Long-range recall, math and code |
+| Multimodal prefill | Visual token count and encoder time | Spatial grounding, OCR and video understanding |
+| Memory-constrained or large MoE models | Total stored weights | Peak GPU memory and reasoning quality |
+
+<details>
+<summary><b>🔭 Four open research directions · Section VII-B</b></summary>
+
+1. Align kernels with hardware and compare systems on shared benchmarks.
+2. Predict when capabilities will degrade and test those limits reliably.
+3. Design efficient models and optimize compression and acceleration together.
+4. Adapt serving policies as workloads and agent behavior change.
+
+</details>
 
 [![Figure 10. A four-step workflow from profiling to deployment](assets/en/fig10.png)](guide/deployment.md)
 
@@ -47,7 +78,9 @@ Use Fig. 10 to choose where to intervene, then check Fig. 9 for interactions and
 
 [![Figure 9. Capability retention, joint experiments and the six-group interaction map](assets/en/fig09.png)](guide/interactions.md)
 
-**9 reported configurations · 11 inferred interactions.** The evidence labels in [Table S2's companion](guide/interactions.md) apply to individual examples. A potential conflict flags a condition to test. For example, the fraction of time spent drafting can rise even as a faster target reduces total latency.
+The matrix groups 20 examples into **13 potential synergies, 2 quality repairs and 5 conflict risks**. Published studies evaluated 9 combinations. The other 11 assessments follow from how the methods work.
+
+The evidence labels in [Table S2's companion](guide/interactions.md) apply to individual examples. A potential conflict flags a condition to test. For example, the fraction of time spent drafting can rise even as a faster target reduces total latency.
 
 [Figure 5 · Compression](guide/benchmarks.md#figure-5)　 /　 [6 · Acceleration](guide/benchmarks.md#figure-6)　 /　 [7 · System effects](guide/benchmarks.md#figure-7)　 /　 [8 · Crossover](guide/benchmarks.md#figure-8)　 /　 [9 · Quality](guide/benchmarks.md#figure-9)
 

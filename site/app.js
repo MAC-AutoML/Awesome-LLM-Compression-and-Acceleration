@@ -25,11 +25,23 @@ function showFigure(i) {
   $('caption').textContent = $('art').alt = (lang === 'zh' ? '图 ' : 'Fig. ') + (i+1) + '   ·   ' + DATA.figures[lang][i];
   $('full').textContent = lang === 'zh' ? '原尺寸 ↗' : 'Full size ↗';
 }
-for (const btn of $('langs').children) {
-  btn.onclick = () => {lang = btn.dataset.lang; showFigure(figure);};
+function setLanguage(language) {
+  lang = language;
+  const zh = lang === 'zh';
+  selectTab('overview-langs', zh ? 1 : 0);
+  $('overview-title').lang = $('abstract').lang = lang;
+  $('overview-title').textContent = zh ? '大语言模型部署三问' : 'Three questions for LLM deployment';
+  $('overview-en').hidden = zh;
+  $('overview-zh').hidden = !zh;
+  $('abstract').querySelector('summary').textContent = zh ? '完整摘要' : 'Full abstract';
+  $('abstract-text').textContent = DATA.abstracts[lang];
+  showFigure(figure);
+}
+for (const btn of document.querySelectorAll('#langs button, #overview-langs button')) {
+  btn.onclick = () => setLanguage(btn.dataset.lang);
 }
 tabs('numbers', DATA.figures.en.map((_, i) => 'Fig. ' + (i+1)), showFigure);
-showFigure(0);
+setLanguage('en');
 
 const modes = ['Fig. 5 · Compression','Fig. 6 · Acceleration','Fig. 7 · Serving','Fig. 8a · MagicDec','Fig. 9a · Retention','Fig. 9b · Joint results','Table S2 · Interactions'];
 const notes = [
@@ -39,7 +51,7 @@ const notes = [
   'Llama-2-7B-32K · 8 × A100 · two draft tokens. Points read from the plotted series to two decimals. S1 gives 0.94× and 1.60× at batch 128.',
   'Gain in percentage points equals 100 × (protected − comparator) / full. Each task has its own full baseline.',
   'Quest speedups use full KV at each weight precision. SnapKV + KIVI scores are approximate.',
-  'R identifies a reported joint configuration. I identifies a mechanism-based inference. The label applies to the example shown.'
+  'Table S2 covers 13 potential synergies, 2 quality repairs and 5 conflict risks. R marks 9 combinations evaluated in published studies. I marks 11 interactions inferred from the underlying mechanisms.'
 ];
 const byKey = new Map(DATA.references.map(r => [r.key,r.id]));
 const refs = r => r.sources.split(' ').map(k => '[' + byKey.get(k) + ']').join(' ');
@@ -75,15 +87,27 @@ function evidence(i) {
 }
 tabs('modes',modes,evidence);
 evidence(0);
-function route(){
-  if(location.hash==='#interactions'){
-    evidence(6);
+const evidenceRoutes = new Map([['#evidence', 0], ['#serving', 2], ['#retention', 4], ['#interactions', 6]]);
+function route(hash) {
+  if (evidenceRoutes.has(hash)) {
+    evidence(evidenceRoutes.get(hash));
     $('evidence').scrollIntoView();
-  } else if(location.hash==='#evidence') evidence(0);
+  } else if (hash === '#workflow') {
+    showFigure(9);
+    $('atlas').scrollIntoView();
+  } else if (hash === '#abstract') {
+    $('abstract').open = true;
+    $('abstract').scrollIntoView();
+  }
 }
-window.addEventListener('hashchange',route);
-window.addEventListener('load',route);
-document.querySelector('a[href="#interactions"]').onclick=()=>{evidence(6);$('evidence').scrollIntoView();};
+window.addEventListener('hashchange', () => route(location.hash));
+window.addEventListener('load', () => route(location.hash));
+// Re-open the requested view even if the user changed tabs without changing the URL.
+for (const link of document.querySelectorAll('a[href^="#"]')) {
+  link.addEventListener('click', () => {
+    if (link.hash === location.hash) route(link.hash);
+  });
+}
 
 function calculate() {
   const [initial,limit] = DATA[$('basis').value][$('draft').value];

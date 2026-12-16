@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Model Compression and Inference Acceleration for Large Language Models: A Survey</title>
-<meta name="description" content="Explore 220 references, original figures and quantitative evidence on efficient large language model inference.">
-<link rel="icon" href="site/stack.svg"><link rel="stylesheet" href="site/style.css?v=2">
-<script defer src="site/data.js?v=2"></script><script defer src="site/app.js?v=2"></script>
+<meta name="description" content="When should you compress a model or accelerate inference? Explore nine method families, capability tests, 20 interactions and a four-step deployment workflow.">
+<link rel="icon" href="site/stack.svg"><link rel="stylesheet" href="site/style.css?v=3">
+<script defer src="site/data.js?v=3"></script><script defer src="site/app.js?v=3"></script>
 </head>
 <body>
 <header><nav>
 <a href="#top" class="brand"><img src="site/stack.svg" width="38" height="38" alt="">MAC-AutoML</a>
-<div><a href="#atlas">Figures</a><a href="#evidence">Evidence</a><a href="#model">Calculator</a><a href="#library">Library</a></div>
+<div><a href="#overview">Overview</a><a href="#atlas">Figures</a><a href="#evidence">Evidence</a><a href="#model">Calculator</a><a href="#library">Library</a></div>
 <a class="github" href="https://github.com/MAC-AutoML/Awesome-LLM-Compression-and-Acceleration">GitHub ↗</a>
 </nav></header>
 <main id="top">
@@ -20,13 +20,37 @@
 <h1>Model Compression and Inference Acceleration for Large Language Models: A&nbsp;Survey</h1>
 <p>Weizhong Huang · Yuexiao Ma · Xiawu Zheng · Liujuan Cao · Rongrong Ji</p>
 <p class="aff">Xiamen University &nbsp; / &nbsp; Nanyang Technological University</p>
-<div class="actions"><a href="#library">Browse 220 references &nbsp; ↓</a><a href="data/references.bib" download>Download BibTeX</a></div></div>
+<div class="actions"><a href="#abstract">Read abstract &nbsp; ↓</a><a href="#library">Browse 220 references</a><a href="data/references.bib" download>Download BibTeX</a></div></div>
 <img src="site/stack.svg" alt="" width="390" height="390">
 </div></div>
 <div class="stats wrap">
 <a href="#atlas"><b>09</b>Method families</a><a href="#evidence"><b>66</b>Comparisons</a><a href="#interactions"><b>20</b>Interactions</a><a href="#library"><b>220</b>References</a>
 </div>
 <noscript>Enable JavaScript for search and interactive figures, or read the <a href="https://github.com/MAC-AutoML/Awesome-LLM-Compression-and-Acceleration">static guides on GitHub</a>.</noscript>
+<section id="overview" aria-labelledby="overview-title"><div class="wrap">
+<div class="row">
+<h2 id="overview-title">Three questions for LLM deployment</h2>
+<div class="buttons" id="overview-langs" role="group" aria-label="Overview language">
+<button data-lang="en" aria-pressed="true">English</button><button data-lang="zh" lang="zh" aria-pressed="false">中文</button>
+</div></div>
+<div id="overview-en" lang="en">
+<div class="questions">
+<a href="#serving"><span>Q1 &nbsp; / &nbsp; Method choice</span><strong>When should practitioners choose model compression or inference acceleration?</strong><em>Serving bottlenecks · Fig. 7 →</em></a>
+<a href="#retention"><span>Q2 &nbsp; / &nbsp; Capabilities</span><strong>How can they preserve key capabilities?</strong><em>Quality retention · Fig. 9a →</em></a>
+<a href="#interactions"><span>Q3 &nbsp; / &nbsp; Composition</span><strong>How can they combine methods to improve end-to-end efficiency?</strong><em>Interaction matrix · Table S2 →</em></a>
+</div>
+<p class="workflow"><a href="#workflow">Four-step workflow · Fig. 10 →</a> Profile the bottleneck, test key skills, measure the overhead of combining methods, then monitor the workload for changes.</p>
+</div>
+<div id="overview-zh" lang="zh" hidden>
+<div class="questions">
+<a href="#serving"><span>Q1 &nbsp; / &nbsp; 方法选择</span><strong>何时选用模型压缩或推理加速？</strong><em>服务瓶颈 · 图 7 →</em></a>
+<a href="#retention"><span>Q2 &nbsp; / &nbsp; 能力保持</span><strong>如何保持关键能力？</strong><em>能力保持效果 · 图 9(a) →</em></a>
+<a href="#interactions"><span>Q3 &nbsp; / &nbsp; 方法组合</span><strong>如何组合不同方法以提高端到端效率？</strong><em>交互矩阵 · 表 S2 →</em></a>
+</div>
+<p class="workflow"><a href="#workflow">四步部署流程 · 图 10 →</a> 分析瓶颈，检验关键能力，核算方法组合的额外开销，再持续监测负载变化。</p>
+</div>
+<details id="abstract"><summary>Full abstract</summary><p id="abstract-text"></p></details>
+</div></section>
 <section id="atlas"><div class="wrap">
 <div class="over">01 &nbsp; / &nbsp; Visual guide</div>
 <div class="row"><h2>Figure atlas</h2><div class="buttons" id="langs"><button data-lang="en" aria-pressed="true">English</button><button data-lang="zh" aria-pressed="false">中文图集</button></div></div>

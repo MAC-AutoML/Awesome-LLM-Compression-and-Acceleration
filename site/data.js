@@ -826,7 +826,7 @@ const DATA = {
       "venue": "Findings Assoc. Comput. Linguist.: ACL",
       "sections": "Prior surveys",
       "link": "https://scholar.google.com/scholar?q=%22Unlocking+Efficiency+in+Large+Language+Model+Inference%3A+A+Comprehensive+Survey+of+Speculative+Decoding%22",
-      "zh_id": "70",
+      "zh_id": "69",
       "supp_id": ""
     },
     {
@@ -838,7 +838,7 @@ const DATA = {
       "venue": "arXiv preprint arXiv:2404.14294",
       "sections": "Prior surveys",
       "link": "https://arxiv.org/abs/2404.14294",
-      "zh_id": "69",
+      "zh_id": "70",
       "supp_id": ""
     },
     {
@@ -3756,6 +3756,10 @@ const DATA = {
       "能力保持与方法交互",
       "部署决策的四步流程"
     ]
+  },
+  "abstracts": {
+    "en": "As large language models (LLMs) scale, multimodal contexts and reasoning chains grow longer. Shared weights dominate static costs, while sequential decoding and growing key-value (KV) caches drive per-request costs. To lower these costs, model compression reduces weight storage or computation offline, while inference acceleration cuts computation and memory traffic at runtime. Most surveys treat the two paradigms separately. Even those covering both offer limited guidance on three questions. When should practitioners choose model compression or inference acceleration? How can they preserve key capabilities? How can they combine methods to improve end-to-end efficiency? To answer these questions, we survey both paradigms from a unified deployment perspective. First, we develop a request-level latency and memory framework linking serving systems to nine method families: quantization, pruning, distillation, low-rank decomposition, efficient architectures, prompt and visual-token compression, KV-cache optimization, speculative decoding, and adaptive computation. Drawing on text and multimodal benchmarks, we show how architecture, batch size, context length, and modality shift bottlenecks and affect end-to-end gains. Second, we explain why stable averages can mask sharp declines in multi-step reasoning, long-range recall, and visual perception. We review safeguards including sensitive-unit protection, nonuniform budget allocation at six levels, error repair, exact verification, and fine-grained testing. Third, we synthesize reported results and mechanism-based assessments in an interaction matrix showing when combinations may amplify speedups, restore accuracy, yield diminishing returns, compound errors, or cause system conflicts. Finally, we derive a four-step deployment workflow for five serving scenarios and outline four open research directions.",
+    "zh": "随着大语言模型（LLM）规模扩大，多模态上下文与推理链不断延长。静态模型开销主要来自共享权重的存储与读取，单请求开销则主要来自串行解码和不断增长的键值（KV）缓存。为降低这些开销，模型压缩通过离线优化减少权重存储需求或计算量，推理加速则在运行时减少计算量与访存量。现有综述大多分开讨论这两种范式。即使同时涵盖两者的综述，对以下三个问题的指导也较为有限。何时选用模型压缩或推理加速？如何保持关键能力？如何组合不同方法以提高端到端效率？为回答上述问题，本文从统一的部署视角综述这两种范式。第一，建立请求级时延与显存分析框架，将服务系统与九大方法家族联系起来，涵盖量化、剪枝、蒸馏、低秩分解、高效架构、提示与视觉词元压缩、KV 缓存优化、投机解码及自适应计算。结合文本与多模态基准测试结果，揭示模型架构、批大小、上下文长度与模态如何引发瓶颈转移并影响端到端收益。第二，解释为何稳定的平均指标可能掩盖多步推理、长距召回与视觉感知能力的骤降，归纳敏感单元保护、六级非均匀预算分配、误差修复、精确验证与细粒度测试等能力保持策略。第三，综合已有研究结果与基于机制的推断，构建交互矩阵，说明方法组合何时可能放大加速收益或恢复精度，何时可能导致收益递减、误差叠加或服务系统冲突。最后，提炼面向五种典型服务场景的四步部署流程，并展望四个开放研究方向。"
   },
   "limits": {
     "2": [

@@ -54,6 +54,6 @@ The second command rebuilds the topic lists, reading room and evidence tables fr
 
 ## Refresh the project website
 
-Run `python3 tools/build_site.py` after rebuilding the guides. It exports the reviewed tables, figure titles and Eq. (S1) parameters to `site/data.js`. Open `index.html` locally to test the site. The browser evaluates the equivalent form B(n) = B(0) / (1 − n / n★) below the asymptote. At or above n★ the model gives no finite critical batch.
+Run `python3 tools/build_site.py` after rebuilding the guides. Keep the full survey abstracts in the 📄 sections of the English and Chinese READMEs. The build exports both abstracts, the reviewed tables, figure titles and Eq. (S1) parameters to `site/data.js`. Open `index.html` locally to test the site. The browser evaluates the equivalent form B(n) = B(0) / (1 − n / n★) below the asymptote. At or above n★ the model gives no finite critical batch.
 
 The [data notes](../data/README.md) distinguish reported values from the Fig. 8a points read off the vector plot. The tests check the tabulated values and selected computations independently of the website.
