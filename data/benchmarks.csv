@@ -1,32 +1,67 @@
-panel,model_or_workload,metric,unit,variant_a,value_a,variant_b,value_b,sources
-5a,Llama-2-7B WT2,perplexity,PPL,FP16,5.47,AWQ INT4-g128,5.60,lin2024awq
-5a,Llama-2-70B WT2,perplexity,PPL,FP16,3.32,AWQ INT4-g128,3.41,lin2024awq
-5a,Llama-2-7B WT2,perplexity,PPL,SparseGPT 2:4,8.69,SliceGPT 20%,6.64,frantar2023sparsegpt ashkboos2024slicegpt
-5b,LLaMA-7B Dolly,ROUGE-L,score,SFT,26.3,MiniLLM,29.0,gu2024minillm
-5b,LLaMA-7B Vicuna,ROUGE-L,score,SFT,17.5,MiniLLM,20.7,gu2024minillm
-5b,LLaMA-7B WT2 20%,perplexity,PPL,ASVD,11.14,SVD-LLM,7.73,wang2025svdllm
-5b,LLaMA-7B GSM8K 20%,accuracy,fraction,ASVD,0.04,SVD-LLM,0.08,wang2025svdllm
-5c,256K context,KV memory,GB,Mixtral,32,Jamba-1.5-Mini,4,lenz2025jamba
-5c,256K context,KV memory,GB,Mistral-Large-2,88,Jamba-1.5-Large,9,lenz2025jamba
-5d,LLaVA-13B ScienceQA TXT,accuracy,%,FP16,89.39,Q-VLM W4A4,81.03,wang2024q
-5d,LLaVA-13B ScienceQA IMG,accuracy,%,FP16,87.06,Q-VLM W4A4,70.82,wang2024q
-6a,NQ 20 documents gold first,NQ score,score,Original,75.7,LongLLMLingua 3.9x cut,75.0,jiang2024longllmlingua
-6a,NQ 20 documents gold first,latency,s,Original,4.1,LongLLMLingua 3.9x cut,2.1,jiang2024longllmlingua
-6b,Llama-2-7B LongBench,mean score,score,Full KV,35.19,KIVI,34.97,sharma2025minikv liu2024kivi
-6b,Llama-2-7B LongBench,mean score,score,MiniKV,33.71,H2O 15%,33.49,sharma2025minikv zhang2023h2o
-6c,Vicuna-13B six tasks greedy,speedup,x,SpS,1.88,EAGLE-2,4.04,li2024eagle2
-6c,Vicuna-13B six tasks greedy,acceptance length,tokens,SpS,2.18,EAGLE-2,4.65,li2024eagle2
-6d,Llama-2-7B CNN/DM H100 greedy,ROUGE-2,score,LayerSkip exit 8,0.012,LayerSkip verified,0.078,elhoushi2024layerskip
-6d,Llama-2-13B CNN/DM H100 greedy,ROUGE-2,score,LayerSkip exit 15,0.016,LayerSkip verified,0.098,elhoushi2024layerskip
-6d,Llama-2-7B CNN/DM H100 greedy,per-token speedup,x,Same-size AR,1,LayerSkip verified,1.86,elhoushi2024layerskip
-6d,Llama-2-13B CNN/DM H100 greedy,per-token speedup,x,Same-size AR,1,LayerSkip verified,1.81,elhoushi2024layerskip
-7a,InfLLM-V2 8B A100 different settings,speedup,x,Kernel peak,7.4,Decode,2.32,zhao2026infllmv2
-7a,MR-GPTQ 70B B200,speedup,x,Layer,3.6,vLLM,2.2,egiazarian2026microscaling
-7a,V2Drop LLaVA-7B,speedup,x,LLM,1.46,Total,1.26,chen2026v2drop
-7a,EAGLE-3 MT-Bench,speedup,x,Batch 2,1.81,Batch 64,1.38,li2025eagle3
-7a,DFlash Math500,speedup,x,Concurrency 1,5.1,Concurrency 32,2.8,chen2026dflash
-7b,VisionZip,vision encoder share of TTFT,%,Original,36.3,Compressed,68.4,wang2026earlytom
-7b,Qwen3-235B batch 256,relative throughput,x,EAGLE-3,1,ECHO,1.14,hu2026echo
-8a,MagicDec Llama-2-7B-32K batch 128 draft 2 on 8 A100s,speedup,x,1024 tokens,0.94,8000 tokens,1.60,sadhukhan2025magicdec
-9b,Quest 32K budget 2048,speedup over same-precision full KV,x,FP16 weights,1.74,W4 weights,2.23,tang2024quest
-9b,Llama-2-7B LongBench,approximate mean score,score,KIVI,35,SnapKV + KIVI,32,sharma2025minikv
+panel,model_or_workload,metric,unit,variant_a,value_a,variant_b,value_b,sources,location
+5a,Llama-2-7B WT2,perplexity,PPL,FP16,5.47,AWQ INT4-g128,5.60,lin2024awq,S1
+5a,Llama-2-70B WT2,perplexity,PPL,FP16,3.32,AWQ INT4-g128,3.41,lin2024awq,S1
+5a,Llama-2-7B WT2,perplexity,PPL,SparseGPT 2:4,8.69,SliceGPT 20%,6.64,frantar2023sparsegpt ashkboos2024slicegpt,S1
+5a,Llama-2-7B WT2,perplexity,PPL,FP16,5.47,GPTQ,5.69,lin2024awq frantar2023optq,S1
+5a,Llama-2-13B WT2,perplexity,PPL,FP16,4.88,AWQ INT4,4.97,lin2024awq,Fig. 5a
+5a,Llama-2-13B WT2,perplexity,PPL,SparseGPT 2:4,7.07,SliceGPT 20%,5.81,frantar2023sparsegpt ashkboos2024slicegpt,Fig. 5a
+5a,Llama-2-70B WT2,perplexity,PPL,SparseGPT 2:4,4.98,SliceGPT 20%,4.25,frantar2023sparsegpt ashkboos2024slicegpt,Fig. 5a
+5b,LLaMA 13B → 7B Dolly,ROUGE-L,score,SFT,26.3,MiniLLM,29.0,gu2024minillm,S1
+5b,LLaMA 13B → 7B Vicuna,ROUGE-L,score,SFT,17.5,MiniLLM,20.7,gu2024minillm,S1
+5b,LLaMA-7B WT2 20%,perplexity,PPL,ASVD,11.14,SVD-LLM,7.73,wang2025svdllm,S1
+5b,LLaMA-7B GSM8K 20%,accuracy,fraction,ASVD,0.04,SVD-LLM,0.08,wang2025svdllm,S1
+5b,LLaMA-7B C4 20%,perplexity,PPL,ASVD,15.9,SVD-LLM + update,12.2,wang2025svdllm,Fig. 5b
+5b,LLaMA-7B C4 20%,perplexity,PPL,Whiten,15.8,SVD-LLM + update,12.2,wang2025svdllm,Fig. 5b
+5b,LLaMA-7B WT2 20%,perplexity,PPL,Whiten,7.9,SVD-LLM + update,7.7,wang2025svdllm,Fig. 5b (rounded)
+5c,256K context,KV memory,GB,Mixtral,32,Jamba-1.5-Mini,4,lenz2025jamba,S1
+5c,256K context,KV memory,GB,Mistral-Large-2,88,Jamba-1.5-Large,9,lenz2025jamba,S1
+5c,2.8B Pile,perplexity,PPL,Pythia,6.73,Mamba,6.22,gu2024mamba,S1
+5c,2.8B,average score,%,Pythia,59.1,Mamba,63.3,gu2024mamba,Fig. 5c
+5d,LLaVA-v1.3-13B ScienceQA TXT,accuracy,%,FP16,89.39,Q-VLM W4A4,81.03,wang2024q,S1 note
+5d,LLaVA-v1.3-13B ScienceQA IMG,accuracy,%,FP16,87.06,Q-VLM W4A4,70.82,wang2024q,S1 note
+5d,LLaVA-v1.3-13B ScienceQA NAT,accuracy,%,FP16,90.19,Q-VLM W4A4,82.55,wang2024q,S1 note
+5d,LLaVA-v1.3-13B ScienceQA Overall,accuracy,%,FP16,90.0,Q-VLM W4A4,80.8,wang2024q,Fig. 5d (rounded)
+5d,LLaVA-v1.3-13B ScienceQA TXT,accuracy,%,FP16,89.4,AWQ W4A4,79.5,wang2024q,Fig. 5d (rounded)
+5d,LLaVA-v1.3-13B ScienceQA IMG,accuracy,%,FP16,87.1,AWQ W4A4,70.8,wang2024q,Fig. 5d (rounded)
+5d,LLaVA-v1.3-13B ScienceQA Overall,accuracy,%,FP16,90.0,AWQ W4A4,77.9,wang2024q,Fig. 5d (rounded)
+5d,LLaVA-v1.3-13B,inference memory,GB,FP16,24,Q-VLM W4A4,9.6,wang2024q,V-A
+5d,LLaVA-v1.3-13B,inference memory,GB,FP16,24,AWQ W4A4,11.2,wang2024q,Fig. 5d
+6a,NQ 20 documents gold first,NQ score,score,Original,75.7,LongLLMLingua 3.9x cut,75.0,jiang2024longllmlingua,S1
+6a,NQ 20 documents gold first,latency,s,Original,4.1,LongLLMLingua 3.9x cut,2.1,jiang2024longllmlingua,S1
+6a,NQ 20 documents gold first,NQ score,score,Original,75.7,LLMLingua 2.1x cut,39.7,jiang2024longllmlingua,Fig. 6a
+6a,NQ 20 documents gold first,E2E speedup,x,Original,1.0,LLMLingua 2.1x cut,1.5,jiang2024longllmlingua,Fig. 6a
+6a,NQ 20 documents gold first,NQ score,score,Original,75.7,LongLLMLingua 2.1x cut,77.2,jiang2024longllmlingua,Fig. 6a
+6a,NQ 20 documents gold first,E2E speedup,x,Original,1.0,LongLLMLingua 2.1x cut,1.4,jiang2024longllmlingua,Fig. 6a
+6a,NQ 20 documents gold first,E2E speedup,x,Original,1.0,LongLLMLingua 3.9x cut,2.0,jiang2024longllmlingua,Fig. 6a
+6b,Llama-2-7B LongBench,mean score,score,Full KV (16-bit),35.19,"KIVI (2-bit, 100%)",34.97,sharma2025minikv liu2024kivi,S1
+6b,Llama-2-7B LongBench,mean score,score,"MiniKV (2-bit, 50%)",33.71,H2O 15%,33.49,sharma2025minikv zhang2023h2o,S1
+6b,Llama-2-7B LongBench,mean score,score,Full KV (16-bit),35.19,MiniKV-Pyramid,34.65,sharma2025minikv,S1
+6b,Llama-2-7B LongBench,mean score,score,Full KV (16-bit),35.19,SnapKV (15%),33.60,sharma2025minikv li2024snapkv,Fig. 6b
+6c,Vicuna-13B six tasks greedy,speedup,x,SpS,1.88,EAGLE-2,4.04,li2024eagle2,S1
+6c,Vicuna-13B six tasks greedy,acceptance length,tokens,SpS,2.18,EAGLE-2,4.65,li2024eagle2,Fig. 6c
+6c,Vicuna-13B six tasks greedy,speedup,x,SpS,1.88,Medusa,2.07,li2024eagle2,Fig. 6c
+6c,Vicuna-13B six tasks greedy,acceptance length,tokens,SpS,2.18,Medusa,2.44,li2024eagle2,Fig. 6c
+6c,Vicuna-13B six tasks greedy,speedup,x,SpS,1.88,EAGLE,2.95,li2024eagle2,Fig. 6c
+6c,Vicuna-13B six tasks greedy,acceptance length,tokens,SpS,2.18,EAGLE,3.82,li2024eagle2,Fig. 6c
+6c,Vicuna-7B six tasks greedy,speedup,x,SpS,1.76,EAGLE-2,3.39,li2024eagle2,S1
+6c,Vicuna six tasks greedy,acceptance length,tokens,EAGLE-2 7B,4.68,EAGLE-2 13B,4.65,li2024eagle2,S1
+6d,Llama-2-7B CNN/DM H100 greedy,ROUGE-2,score,LayerSkip exit 8,0.012,LayerSkip verified,0.078,elhoushi2024layerskip,S1
+6d,Llama-2-13B CNN/DM H100 greedy,ROUGE-2,score,LayerSkip exit 15,0.016,LayerSkip verified,0.098,elhoushi2024layerskip,S1
+6d,Llama-2-7B CNN/DM H100 greedy,per-token speedup,x,Same-size AR trained without LayerSkip,1,LayerSkip verified,1.86,elhoushi2024layerskip,S1
+6d,Llama-2-13B CNN/DM H100 greedy,per-token speedup,x,Same-size AR trained without LayerSkip,1,LayerSkip verified,1.81,elhoushi2024layerskip,S1
+6d,Llama-2-7B CNN/DM H100 greedy,ROUGE-2,score,AR,0.079,LayerSkip verified,0.078,elhoushi2024layerskip,Fig. 6d
+6d,Llama-2-7B CNN/DM H100 greedy,throughput,tok/s,Same-size AR,62.7,LayerSkip verified,127.9,elhoushi2024layerskip,S1 note
+6d,Llama-2-13B CNN/DM H100 greedy,throughput,tok/s,Same-size AR,37.2,LayerSkip verified,70.2,elhoushi2024layerskip,S1 note
+7a,InfLLM-V2 8B A100 different settings,speedup,x,Kernel peak,7.4,Decode,2.32,zhao2026infllmv2,S1
+7a,MR-GPTQ 70B B200,speedup,x,Layer,3.6,vLLM,2.2,egiazarian2026microscaling,S1
+7a,V2Drop LLaVA-7B,speedup,x,LLM,1.46,Total,1.26,chen2026v2drop,S1
+7a,EAGLE-3 MT-Bench,throughput vs. SGLang without speculation,x,Batch 2,1.81,Batch 64,1.38,li2025eagle3,S1
+7a,DFlash Qwen3-8B Math500,speedup,x,Concurrency 1,5.1,Concurrency 32,2.8,chen2026dflash,S1
+7b,EarlyTom study of VisionZip,vision encoder share of TTFT,%,Original,36.3,Compressed,68.4,wang2026earlytom,S1
+7b,Qwen3-235B batch 256,relative throughput,x,EAGLE-3,1,ECHO,1.14,hu2026echo,S1 (rounded)
+7b,EarlyTom study of VisionZip,other share of TTFT,%,Original,63.7,Compressed,31.6,wang2026earlytom,Fig. 7b
+7b,Qwen3-235B batch 256,throughput gain vs. EAGLE-3,%,EAGLE-3,0,ECHO,14.4,hu2026echo,Fig. 7b / V-B
+8a,MagicDec Llama-2-7B-32K batch 128 draft 2 on 8 A100s,speedup,x,1024 tokens,0.94,8000 tokens,1.60,sadhukhan2025magicdec,S1
+9b,Quest 32K budget 2048,speedup over same-precision full KV,x,FP16 weights,1.74,W4 weights,2.23,tang2024quest,S2
+9b,LongBench,approximate mean score,score,KIVI,35,SnapKV + 2-bit KIVI,32,sharma2025minikv,S2 (approx.)
+9b,Llama-2-7B CNN/DM,ROUGE-2,score,LayerSkip exit 8,0.012,LayerSkip verified,0.078,elhoushi2024layerskip,S2

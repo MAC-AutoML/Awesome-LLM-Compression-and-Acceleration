@@ -32,11 +32,11 @@ def save(slug, lines):
 
 def library():
     intro = ["[Home](../README.md)　 /　 [BibTeX](../data/references.bib)　 /　 [CSV](../data/references.csv)", "",
-             "Numbers follow the English survey. **Source** opens a DOI, report or preprint. **Search** looks up the exact title in Google Scholar. Section tags record where the survey cites each work.", ""]
+             "Numbers follow the English survey. **Source** opens a DOI, report or preprint. **Search** looks up the exact title in Google Scholar. Topic tags follow the section text, excluding floating figure captions. Prior surveys follows Table I. ZH and S give the Chinese main and supplementary reference numbers.", ""]
     index = ['# Reading room', ''] + intro
     index += [' · '.join(f'[{label}]({slug}.md)' for slug, label in TOPICS), '', '---', '']
     for r in refs:
-        index.extend([f"### Ref {r['id']}", "", f"**{r['title']}**  ",
+        index.extend([f"### Ref {r['id']}", "", f"ZH {r['zh_id']}" + (" · S " + r['supp_id'] if r['supp_id'] else ""), "", f"**{r['title']}**  ",
                       f"{r['first_author']} · {r['venue']} · {r['year']}  ",
                       f"{link(r)}　 ·　 " + chr(96) + r['key'] + chr(96) + "　 ·　 " + r['sections'], ""])
     save("library", index)
@@ -64,19 +64,22 @@ def evidence():
     save('interactions', lines)
     lines = ['# Benchmark notes', '', '[Home](../README.md)　 /　 [Source data](../data/benchmarks.csv)　 /　 [References](library.md)', '',
              'Each row is a within-study comparison or a juxtaposition of reported settings. Read the workload and baseline before comparing magnitudes. The survey did not rerun the original training or inference experiments.', '',
-             'For ScienceQA, TXT and IMG may overlap. For LayerSkip the speedup uses mean time per token. For InfLLM-V2 the two scopes use different settings. Figure 8b is a calculation in [model.py](../tools/model.py).', '']
+             'S1 and S2 refer to the supplementary tables. ScienceQA NAT means natural science. TXT and IMG refer to text and image contexts and may overlap. Use the S1 note for precise losses. LayerSkip uses ratios of mean time per token. Throughput is a separate measurement. ECHO’s 14.4% gain rounds to 1.14×. For InfLLM-V2 the two scopes use different settings. Figure 8b is a calculation in [model.py](../tools/model.py).', '']
     for panel in '56789':
         lines += ['## Figure '+panel, '', f'![Figure {panel}](../assets/en/fig0{panel}.png)', '',
-                  '| Panel | Setting | Metric | A | B | Ref |','|---|---|---|---|---|---|']
+                  '| Panel | Setting | Metric | A | B | Source | Ref |','|---|---|---|---|---|---|---|']
         for r in rows('benchmarks'):
             if r['panel'].startswith(panel):
-                lines.append(f"| {r['panel']} | {r['model_or_workload']} | {r['metric']} ({r['unit']}) | {r['variant_a']} **{r['value_a']}** | {r['variant_b']} **{r['value_b']}** | {cite(r['sources'])} |")
+                lines.append(f"| {r['panel']} | {r['model_or_workload']} | {r['metric']} ({r['unit']}) | {r['variant_a']} **{r['value_a']}** | {r['variant_b']} **{r['value_b']}** | {r['location']} | {cite(r['sources'])} |")
         lines += ['']
+        if panel == '8':
+            lines += ['[12 plotted MagicDec points](../data/magicdec.csv) · [Verification model and assumptions](../tools/README.md)', '',
+                      'In Fig. 8a the measured system uses eight A100s and two draft tokens. Fig. 8b models BF16 verification on one A100 with two or four draft tokens.', '']
     lines += ['### Figure 9a · Retention', '', 'Gain in percentage points equals 100 × (protected − comparison) / full. Each row has its own reference scale.', '',
               '| Task | Comparison | Protected | Full | Gain (pp) | Ref |', '|---|---:|---:|---:|---:|---|']
     for r in rows('retention'):
         gain=100*(float(r['protected'])-float(r['comparison']))/float(r['full'])
-        lines.append(f"| {r['task']} | {r['comparison']} | {r['protected']} | {r['full']} | {gain:.1f} | {cite(r['sources'])} |")
+        lines.append(f"| {r['task']} | {r['comparison_method']} · {r['comparison']} | {r['protected_method']} · {r['protected']} | {r['full']} | {gain:.1f} | {cite(r['sources'])} |")
     save("benchmarks",lines)
 
 

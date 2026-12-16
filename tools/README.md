@@ -10,7 +10,7 @@ Use Python 3.9 or later from the repository root. All tools run offline with the
 python3 tools/analyze.py
 ```
 
-The script checks the CSV source keys against the bibliography. For Fig. 5d it subtracts the quantized score from the original score. For Fig. 9a it divides the difference between the protected and comparison scores by the full score, then multiplies by 100. The result is a gain in percentage points of retention. Use the [input triplets](../data/retention.csv) to check individual tasks. Comparisons use the baseline of each study.
+The script checks the CSV source keys against the bibliography. For Fig. 5d it subtracts the Q-VLM W4A4 score from the original score. For Fig. 9a it divides the difference between the protected and comparison scores by the full score, then multiplies by 100. The result is a gain in percentage points of retention. Use the [input triplets](../data/retention.csv) to check individual tasks. Comparisons use the baseline of each study.
 
 ## 2　Change the workload
 
@@ -51,3 +51,9 @@ python3 tools/build_guide.py
 ```
 
 The second command rebuilds the topic lists, reading room and evidence tables from the CSV files. The two galleries use the survey artwork and stay unchanged.
+
+## Refresh the project website
+
+Run `python3 tools/build_site.py` after rebuilding the guides. It exports the reviewed tables, figure titles and Eq. (S1) parameters to `site/data.js`. Open `index.html` locally to test the site. The browser evaluates the equivalent form B(n) = B(0) / (1 − n / n★) below the asymptote. At or above n★ the model gives no finite critical batch.
+
+The [data notes](../data/README.md) distinguish reported values from the Fig. 8a points read off the vector plot. The tests check the tabulated values and selected computations independently of the website.

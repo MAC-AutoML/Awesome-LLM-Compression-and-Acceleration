@@ -1,5 +1,5 @@
-panel,task,comparison,protected,full,sources
-9a,NQ · 20 documents,25.5,75.0,75.7,jiang2024longllmlingua
-9a,LLaMA-7B · six tasks,0.45,0.55,0.57,wang2025svdllm
-9a,LLaVA-7B · ScienceQA IMG,67.13,72.48,87.65,wang2024q
-9a,Mistral-7B · LongBench,38.40,39.97,41.20,sharma2025minikv
+panel,task,comparison,protected,full,sources,comparison_method,protected_method
+9a,NQ · 20 documents,25.5,75.0,75.7,jiang2024longllmlingua,LLMLingua 3.8×,LongLLMLingua 3.9×
+9a,LLaMA-7B · six tasks,0.45,0.55,0.57,wang2025svdllm,ASVD 20%,SVD-LLM 20%
+9a,LLaVA-7B · ScienceQA IMG,67.13,72.48,87.65,wang2024q,AWQ W4A4,Q-VLM W4A4
+9a,Mistral-7B · LongBench,38.40,39.97,41.20,sharma2025minikv,H₂O,MiniKV-Pyramid

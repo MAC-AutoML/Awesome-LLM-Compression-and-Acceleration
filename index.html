@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Compression and Inference Acceleration for Large Language Models: A Survey</title>
+<meta name="description" content="Explore 220 references, original figures and quantitative evidence on efficient large language model inference.">
+<link rel="icon" href="site/stack.svg"><link rel="stylesheet" href="site/style.css">
+<script defer src="site/data.js"></script><script defer src="site/app.js"></script>
+</head>
+<body>
+<header><nav>
+<a href="#top" class="brand"><img src="site/stack.svg" width="38" height="38" alt="">MAC-AutoML</a>
+<div><a href="#atlas">Figures</a><a href="#evidence">Evidence</a><a href="#model">Calculator</a><a href="#library">Library</a></div>
+<a class="github" href="https://github.com/MAC-AutoML/Awesome-LLM-Compression-and-Acceleration">GitHub ↗</a>
+</nav></header>
+<main id="top">
+<div class="hero"><div class="wrap">
+<div><div class="over">Research companion &nbsp; / &nbsp; Efficient inference</div>
+<h1>Model Compression and Inference Acceleration for Large Language Models: A&nbsp;Survey</h1>
+<p>Weizhong Huang · Yuexiao Ma · Xiawu Zheng · Liujuan Cao · Rongrong Ji</p>
+<p class="aff">Xiamen University &nbsp; / &nbsp; Nanyang Technological University</p>
+<div class="actions"><a href="#library">Browse 220 references &nbsp; ↓</a><a href="data/references.bib" download>Download BibTeX</a></div></div>
+<img src="site/stack.svg" alt="" width="390" height="390">
+</div></div>
+<div class="stats wrap">
+<a href="#atlas"><b>09</b>Method families</a><a href="#evidence"><b>66</b>Comparisons</a><a href="#interactions"><b>20</b>Interactions</a><a href="#library"><b>220</b>References</a>
+</div>
+<noscript>Enable JavaScript for search and interactive figures, or read the <a href="https://github.com/MAC-AutoML/Awesome-LLM-Compression-and-Acceleration">static guides on GitHub</a>.</noscript>
+<section id="atlas"><div class="wrap">
+<div class="over">01 &nbsp; / &nbsp; Visual guide</div>
+<div class="row"><h2>Figure atlas</h2><div class="buttons" id="langs"><button data-lang="en" aria-pressed="true">English</button><button data-lang="zh" aria-pressed="false">中文图集</button></div></div>
+<div class="buttons" id="numbers"></div>
+<figure><figcaption class="row"><strong id="caption"></strong><a id="full" href="assets/en/fig01.png">Full size ↗</a></figcaption>
+<a id="enlarge" href="assets/en/fig01.png"><img id="art" src="assets/en/fig01.png" alt="Evolution of compression, acceleration and serving"></a></figure>
+</div></section>
+<section id="evidence"><div class="wrap">
+<div class="over">02 &nbsp; / &nbsp; Figures 5–9 and supplementary tables</div>
+<div class="row"><h2>Evidence explorer</h2><a id="download" href="data/benchmarks.csv" download>Download CSV ↓</a></div>
+<div id="modes" class="buttons"></div>
+<p id="explain"></p><div class="scroller" tabindex="0"><table id="results"></table></div>
+</div></section>
+<section id="model"><div class="wrap">
+<div class="over">03 &nbsp; / &nbsp; Figure 8b · Supplementary Eq. (S1)</div>
+<h2>When does verification become compute-bound?</h2>
+<p>Llama-3.1-8B · BF16 · A100 80 GB · 312 TFLOP/s · 2.0 TB/s</p>
+<div class="calc"><div>
+<label for="draft">Draft tokens γ</label><select id="draft"><option>2</option><option selected>4</option></select>
+<label for="context">Context length <output id="tokens"></output></label>
+<input type="range" min="0" max="5120" value="1024" step="1" id="context">
+<label for="batch">Batch size <output id="requests"></output></label>
+<input type="range" min="1" max="160" value="32" id="batch">
+</div><aside aria-live="polite"><div class="over">Critical batch size</div><b id="boundary"></b><strong id="regime"></strong><span id="limit"></span></aside></div>
+<p>One weight read per pass, 16.06 GB of weights, 16.06 GFLOP per position and 128 KiB of KV per token. This boundary excludes capacity, draft cost and acceptance. A bandwidth-bound pass alone does not guarantee a net speedup. <a href="https://github.com/MAC-AutoML/Awesome-LLM-Compression-and-Acceleration/tree/main/tools">Python model ↗</a></p>
+</div></section>
+<section id="library"><div class="wrap">
+<div class="over">04 &nbsp; / &nbsp; Reading room</div>
+<div class="row"><h2>Reference library</h2><a href="data/references.csv" download>Download CSV ↓</a></div>
+<div class="filters"><input type="search" id="query" aria-label="Search references" placeholder="Search titles, first authors or citation keys"><select aria-label="Topic" id="topic"><option value="">All topics</option></select><select aria-label="Year" id="year"><option value="">All years</option></select><button id="clear">Reset</button></div>
+<p id="count" aria-live="polite"></p><div id="papers"></div>
+<div class="row pager"><button id="prev">← Previous</button><span id="page"></span><button id="next">Next →</button></div>
+</div></section>
+</main>
+<footer><div class="wrap row"><span>MAC-AutoML &nbsp; / &nbsp; Survey companion</span><a href="#top">Back to top ↑</a></div></footer>
+</body></html>
