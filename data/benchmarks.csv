@@ -1,0 +1,32 @@
+panel,model_or_workload,metric,unit,variant_a,value_a,variant_b,value_b,sources
+5a,Llama-2-7B WT2,perplexity,PPL,FP16,5.47,AWQ INT4-g128,5.60,lin2024awq
+5a,Llama-2-70B WT2,perplexity,PPL,FP16,3.32,AWQ INT4-g128,3.41,lin2024awq
+5a,Llama-2-7B WT2,perplexity,PPL,SparseGPT 2:4,8.69,SliceGPT 20%,6.64,frantar2023sparsegpt ashkboos2024slicegpt
+5b,LLaMA-7B Dolly,ROUGE-L,score,SFT,26.3,MiniLLM,29.0,gu2024minillm
+5b,LLaMA-7B Vicuna,ROUGE-L,score,SFT,17.5,MiniLLM,20.7,gu2024minillm
+5b,LLaMA-7B WT2 20%,perplexity,PPL,ASVD,11.14,SVD-LLM,7.73,wang2025svdllm
+5b,LLaMA-7B GSM8K 20%,accuracy,fraction,ASVD,0.04,SVD-LLM,0.08,wang2025svdllm
+5c,256K context,KV memory,GB,Mixtral,32,Jamba-1.5-Mini,4,lenz2025jamba
+5c,256K context,KV memory,GB,Mistral-Large-2,88,Jamba-1.5-Large,9,lenz2025jamba
+5d,LLaVA-13B ScienceQA TXT,accuracy,%,FP16,89.39,Q-VLM W4A4,81.03,wang2024q
+5d,LLaVA-13B ScienceQA IMG,accuracy,%,FP16,87.06,Q-VLM W4A4,70.82,wang2024q
+6a,NQ 20 documents gold first,NQ score,score,Original,75.7,LongLLMLingua 3.9x cut,75.0,jiang2024longllmlingua
+6a,NQ 20 documents gold first,latency,s,Original,4.1,LongLLMLingua 3.9x cut,2.1,jiang2024longllmlingua
+6b,Llama-2-7B LongBench,mean score,score,Full KV,35.19,KIVI,34.97,sharma2025minikv liu2024kivi
+6b,Llama-2-7B LongBench,mean score,score,MiniKV,33.71,H2O 15%,33.49,sharma2025minikv zhang2023h2o
+6c,Vicuna-13B six tasks greedy,speedup,x,SpS,1.88,EAGLE-2,4.04,li2024eagle2
+6c,Vicuna-13B six tasks greedy,acceptance length,tokens,SpS,2.18,EAGLE-2,4.65,li2024eagle2
+6d,Llama-2-7B CNN/DM H100 greedy,ROUGE-2,score,LayerSkip exit 8,0.012,LayerSkip verified,0.078,elhoushi2024layerskip
+6d,Llama-2-13B CNN/DM H100 greedy,ROUGE-2,score,LayerSkip exit 15,0.016,LayerSkip verified,0.098,elhoushi2024layerskip
+6d,Llama-2-7B CNN/DM H100 greedy,per-token speedup,x,Same-size AR,1,LayerSkip verified,1.86,elhoushi2024layerskip
+6d,Llama-2-13B CNN/DM H100 greedy,per-token speedup,x,Same-size AR,1,LayerSkip verified,1.81,elhoushi2024layerskip
+7a,InfLLM-V2 8B A100 different settings,speedup,x,Kernel peak,7.4,Decode,2.32,zhao2026infllmv2
+7a,MR-GPTQ 70B B200,speedup,x,Layer,3.6,vLLM,2.2,egiazarian2026microscaling
+7a,V2Drop LLaVA-7B,speedup,x,LLM,1.46,Total,1.26,chen2026v2drop
+7a,EAGLE-3 MT-Bench,speedup,x,Batch 2,1.81,Batch 64,1.38,li2025eagle3
+7a,DFlash Math500,speedup,x,Concurrency 1,5.1,Concurrency 32,2.8,chen2026dflash
+7b,VisionZip,vision encoder share of TTFT,%,Original,36.3,Compressed,68.4,wang2026earlytom
+7b,Qwen3-235B batch 256,relative throughput,x,EAGLE-3,1,ECHO,1.14,hu2026echo
+8a,MagicDec Llama-2-7B-32K batch 128 draft 2 on 8 A100s,speedup,x,1024 tokens,0.94,8000 tokens,1.60,sadhukhan2025magicdec
+9b,Quest 32K budget 2048,speedup over same-precision full KV,x,FP16 weights,1.74,W4 weights,2.23,tang2024quest
+9b,Llama-2-7B LongBench,approximate mean score,score,KIVI,35,SnapKV + KIVI,32,sharma2025minikv

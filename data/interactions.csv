@@ -1,0 +1,21 @@
+group_a,group_b,interaction,evidence,example,sources
+Quant./Prune/LR,Distill./Arch.,Synergy,R,REAP prunes experts in MoE models,deepseekai2025r1 lenz2025jamba lasby2026reap
+Quant./Prune/LR,Prompt/Vis.,Synergy,I,Weight cuts may speed up decoding and token cuts may speed up prefill,lin2024awq yang2025visionzip
+Quant./Prune/LR,KV Cache,Synergy,R,"Quest vs. full KV at 32K, budget 2048 (FP16 1.74×, W4 2.23×)",tang2024quest lin2025qserve
+Quant./Prune/LR,Serving Sys.,Synergy,R,QServe combines low-bit weights with optimized kernels,lin2025qserve kwon2023efficient zheng2024sglang
+Distill./Arch.,Distill./Arch.,Synergy,R,Puzzle uses distillation to search for efficient architectures,bick2026retrieval bercovich2025puzzle gu2025jetnemotron
+Distill./Arch.,Prompt/Vis.,Synergy,I,Distilled or MoE models may benefit from prefill token pruning,gu2024minillm yang2025visionzip
+Distill./Arch.,KV Cache,Synergy,I,Low-bit KV may further reduce GQA or MLA cache costs,lenz2025jamba deepseekai2024v2 liu2024kivi
+Distill./Arch.,Spec./Adaptive,Synergy,I,Distilled students may benefit from speculation or CoT limits,deepseekai2025r1 li2024eagle2
+Distill./Arch.,Serving Sys.,Synergy,I,Hybrid or MoE models may benefit from separating prefill and decode,zhong2024distserve ruan2026libra
+Prompt/Vis.,Spec./Adaptive,Synergy,I,Pruning may cut TTFT. Speculation or length control can shorten decoding,jiang2024longllmlingua li2024eagle2
+KV Cache,Spec./Adaptive,Synergy,R,MagicDec uses a sparse draft KV cache for long contexts,sadhukhan2025magicdec zhao2026sparsespec ramachandran2026thinkv
+KV Cache,Serving Sys.,Synergy,I,Low-bit or sparse KV may reduce traffic across cache tiers,xie2026strata kwon2023efficient
+Spec./Adaptive,Serving Sys.,Synergy,R,ECHO allocates a shared verification budget across the batch,hu2026echo zheng2024sglang ruan2026libra
+Quant./Prune/LR,Quant./Prune/LR,Repair,R,LQER uses low-rank residuals to reduce quantization error,zhang2024lqer saha2024compressing cho2026preserve liu2026armor
+Spec./Adaptive,Spec./Adaptive,Repair,R,LayerSkip verification raises ROUGE-2 from 0.012 to 0.078,elhoushi2024layerskip li2024eagle2
+Quant./Prune/LR,Spec./Adaptive,Conflict,I,Faster target inference may raise draft share even as total time falls,lin2024awq li2024eagle2
+Prompt/Vis.,Prompt/Vis.,Conflict,I,Repeated pruning may discard useful tokens,zhang2025sparsevlm chen2026v2drop wang2026earlytom
+Prompt/Vis.,KV Cache,Conflict,I,KV eviction can remove evidence left after prompt pruning,pan2024llmlingua jiang2024longllmlingua
+Prompt/Vis.,Serving Sys.,Conflict,I,Prompt edits limit KV reuse beyond the unchanged prefix,jiang2024longllmlingua zheng2024sglang
+KV Cache,KV Cache,Conflict,R,"Joint cuts can compound loss (SnapKV + 2-bit KIVI, ≈35 → 32)",sharma2025minikv liu2024kivi ramachandran2026thinkv

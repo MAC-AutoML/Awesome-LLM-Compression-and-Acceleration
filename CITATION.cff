@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the survey and credit the original studies when using their results."
+type: software
+title: "Companion to Model Compression and Inference Acceleration for Large Language Models: A Survey"
+authors:
+  - family-names: Huang
+    given-names: Weizhong
+  - family-names: Ma
+    given-names: Yuexiao
+  - family-names: Zheng
+    given-names: Xiawu
+  - family-names: Cao
+    given-names: Liujuan
+  - family-names: Ji
+    given-names: Rongrong
+repository-code: "https://github.com/MAC-AutoML/Awesome-LLM-Compression-and-Acceleration"
