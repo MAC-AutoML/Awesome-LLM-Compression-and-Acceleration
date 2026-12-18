@@ -14,3 +14,22 @@ authors:
   - family-names: Ji
     given-names: Rongrong
 repository-code: "https://github.com/MAC-AutoML/Awesome-LLM-Compression-and-Acceleration"
+url: "https://mac-automl.github.io/Awesome-LLM-Compression-and-Acceleration/"
+preferred-citation:
+  type: article
+  title: "Model Compression and Inference Acceleration for Large Language Models: A Survey"
+  authors:
+    - family-names: Huang
+      given-names: Weizhong
+    - family-names: Ma
+      given-names: Yuexiao
+    - family-names: Zheng
+      given-names: Xiawu
+    - family-names: Cao
+      given-names: Liujuan
+    - family-names: Ji
+      given-names: Rongrong
+  journal: "arXiv preprint arXiv:2612.27335"
+  year: 2026
+  doi: "10.48550/arXiv.2612.27335"
+  url: "https://arxiv.org/abs/2612.27335"

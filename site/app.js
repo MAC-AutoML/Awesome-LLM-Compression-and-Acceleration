@@ -35,6 +35,13 @@ function setLanguage(language) {
   $('overview-zh').hidden = !zh;
   $('abstract').querySelector('summary').textContent = zh ? '完整摘要' : 'Full abstract';
   $('abstract-text').textContent = DATA.abstracts[lang];
+  $('read-pdf').textContent = zh ? '阅读 PDF ↗' : 'Read PDF ↗';
+  $('read-abstract').textContent = zh ? '摘要 ↓' : 'Abstract ↓';
+  $('cite-link').textContent = zh ? '引用本文 ↓' : 'Cite this survey ↓';
+  $('cite-title').textContent = zh ? '引用本文' : 'Cite this survey';
+  $('download-citation').textContent = zh ? '下载 .bib ↓' : 'Download .bib ↓';
+  $('copy-citation').textContent = zh ? '复制 BibTeX' : 'Copy BibTeX';
+  $('copy-status').textContent = '';
   showFigure(figure);
 }
 for (const btn of document.querySelectorAll('#langs button, #overview-langs button')) {
@@ -153,3 +160,15 @@ for (const id of ['query','year','topic']) $(id).oninput=()=>{page=0;library();}
 $('clear').onclick=()=>{for(const k of ['query','topic','year']) $(k).value='';page=0;library();};
 for(const [key,direction] of [['prev',-1],['next',1]]) $(key).onclick=()=>{page+=direction;library();$('library').scrollIntoView();};
 library();
+
+$('copy-citation').hidden = false;
+$('copy-citation').onclick = async () => {
+  const citation = $('citation');
+  try {
+    await navigator.clipboard.writeText(citation.textContent);
+    $('copy-status').textContent = lang === 'zh' ? '已复制引用。' : 'BibTeX copied.';
+  } catch {
+    window.getSelection().selectAllChildren(citation);
+    $('copy-status').textContent = lang === 'zh' ? '已选中，请按 Ctrl+C 或 ⌘C 复制。' : 'Selected. Press Ctrl+C or ⌘C to copy.';
+  }
+};

@@ -74,3 +74,14 @@ footer{padding:32px 0}footer a{color:var(--mint)}
   #overview .row{align-items:start;flex-direction:column}
 }
 @media(max-width:380px){nav div{font-size:12px}}
+
+#cite .buttons{gap:18px}
+#cite h2{margin:10px 0}
+#cite pre{background:var(--ink);color:#edf8ff;padding:clamp(16px,3vw,32px);border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;font-size:14px}
+#copy-citation{background:var(--teal);color:white;border-color:var(--teal)}
+#copy-citation:hover{background:var(--ink)}
+#copy-status{color:var(--teal);font-weight:600}
+@media(max-width:600px){
+  .actions{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;text-align:center}
+  .actions a{padding:11px 4px}
+}

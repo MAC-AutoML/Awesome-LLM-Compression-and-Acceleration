@@ -1,7 +1,8 @@
 <div align="center">
 <a href="https://mac-automl.github.io/Awesome-LLM-Compression-and-Acceleration/"><img width="100%" src="site/cover-zh.svg" alt="大语言模型压缩与推理加速综述"></a>
 <p><strong>黄伟中 · 马跃萧 · 郑侠武 · 曹刘娟 · 纪荣嵘</strong><br><sub>厦门大学　 /　 南洋理工大学</sub></p>
-<p><a href="https://mac-automl.github.io/Awesome-LLM-Compression-and-Acceleration/"><strong>🌐 项目主页 ↗</strong></a> &nbsp; · &nbsp; <a href="README.md">💬 English</a> &nbsp; · &nbsp; <a href="data/references.bib">📚 BibTeX</a> &nbsp; · &nbsp; <a href="guide/interactions.md">🧩 方法交互矩阵</a></p>
+<p><a href="https://arxiv.org/abs/2612.27335"><strong>📄 arXiv:2612.27335</strong></a> &nbsp; · &nbsp; <a href="https://arxiv.org/pdf/2612.27335"><strong>📥 论文 PDF</strong></a> &nbsp; · &nbsp; <a href="CITATION.bib">📝 引用本文 (BibTeX)</a></p>
+<p><a href="https://mac-automl.github.io/Awesome-LLM-Compression-and-Acceleration/"><strong>🌐 项目主页 ↗</strong></a> &nbsp; · &nbsp; <a href="README.md">💬 English</a> &nbsp; · &nbsp; <a href="data/references.bib">📚 220 条参考文献</a> &nbsp; · &nbsp; <a href="guide/interactions.md">🧩 方法交互矩阵</a></p>
 <a href="guide/library.md"><img width="24%" src="site/nav0-zh.svg" alt="文献检索"></a>
 <a href="guide/benchmarks.md"><img width="24%" src="site/nav1-zh.svg" alt="实证数据"></a>
 <a href="guide/figures_zh.md"><img width="24%" src="site/nav2-zh.svg" alt="双语图集"></a>
@@ -35,7 +36,7 @@
 | [III-D　低秩分解](guide/low-rank.md) | [IV-D　自适应计算](guide/adaptive.md) |
 | [III-E　高效架构](guide/architectures.md) | [IV-E　服务系统](guide/serving.md) |
 
-[完整分类图](assets/zh/fig02.png)　 ·　 [15 篇相关综述](guide/surveys.md)　 ·　 [文献 CSV](data/references.csv)　 ·　 [BibTeX](data/references.bib)
+[完整分类图](assets/zh/fig02.png)　 ·　 [15 篇相关综述](guide/surveys.md)　 ·　 [文献 CSV](data/references.csv)　 ·　 [参考文献 BibTeX](data/references.bib)
 
 ## 🚀 02　从瓶颈到部署
 
@@ -84,5 +85,20 @@ python3 -m unittest discover -s tests
 补充材料式 (S1) 的默认参数对应零上下文临界批量约 **31.2**，临界上下文约 **3,927** 个词元。图 8(b) 的曲线截距约为 31.32，网站提供了单独标注的[拟合选项](https://mac-automl.github.io/Awesome-LLM-Compression-and-Acceleration/#model)。该解析模型只描述校验阶段，实际加速还取决于接受率、草稿开销、显存容量与调度。脚本复算综述中的部分数值，原研究的训练与推理实验未在此重跑。
 
 ## 📖 05　引用与使用许可
+
+如需引用本综述，可使用下方的 BibTeX 或下载 [CITATION.bib](CITATION.bib)。
+
+```bibtex
+@misc{huang2026modelcompression,
+  title         = {{Model Compression and Inference Acceleration for Large Language Models: A Survey}},
+  author        = {Huang, Weizhong and Ma, Yuexiao and Zheng, Xiawu and Cao, Liujuan and Ji, Rongrong},
+  year          = {2026},
+  eprint        = {2612.27335},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  doi           = {10.48550/arXiv.2612.27335},
+  url           = {https://arxiv.org/abs/2612.27335}
+}
+```
 
 使用数据时请同时引用原研究。[MIT 许可](LICENSE)适用于仓库中原创的程序和测试，论文插图及第三方内容保留各自权利。

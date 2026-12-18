@@ -100,3 +100,20 @@ class SurveyChecks(unittest.TestCase):
                                     (4, 3140.38, 158.662), (2, 0, 52.195),
                                     (2, 1266.14, 113.303)]:
             self.assertAlmostEqual(model.crossover(n, draft, gflop=16.0)[0], observed, delta=0.04)
+
+    def test_survey_citation(self):
+        root = analyze.ROOT
+        bib = (root / 'CITATION.bib').read_text(encoding='utf-8').strip()
+        page = (root / 'index.html').read_text(encoding='utf-8')
+        cff = (root / 'CITATION.cff').read_text(encoding='utf-8')
+        self.assertIn(f'<code id="citation">{bib}</code>', page)
+        self.assertIn('preferred-citation:', cff)
+        self.assertIn('10.48550/arXiv.2612.27335', cff)
+        self.assertIn('10.48550/arXiv.2612.27335', bib)
+        for filename in ['README.md', 'README_zh.md', 'index.html']:
+            text = (root / filename).read_text(encoding='utf-8')
+            self.assertIn(bib, text)
+            for path in ['abs', 'pdf']:
+                self.assertIn(f'href="https://arxiv.org/{path}/2612.27335"', text)
+            for filename in ['CITATION.bib', 'data/references.bib']:
+                self.assertIn(f'href="{filename}"', text)

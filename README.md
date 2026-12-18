@@ -1,7 +1,8 @@
 <div align="center">
 <a href="https://mac-automl.github.io/Awesome-LLM-Compression-and-Acceleration/"><img width="100%" src="site/cover.svg" alt="Model Compression and Inference Acceleration for Large Language Models: A Survey"></a>
 <p><strong>Weizhong Huang · Yuexiao Ma · Xiawu Zheng · Liujuan Cao · Rongrong Ji</strong><br><sub>Xiamen University　 /　 Nanyang Technological University</sub></p>
-<p><a href="https://mac-automl.github.io/Awesome-LLM-Compression-and-Acceleration/"><strong>🌐 Interactive website ↗</strong></a> &nbsp; · &nbsp; <a href="README_zh.md">💬 中文导读</a> &nbsp; · &nbsp; <a href="data/references.bib">📚 BibTeX</a> &nbsp; · &nbsp; <a href="guide/interactions.md">🧩 Interaction map</a></p>
+<p><a href="https://arxiv.org/abs/2612.27335"><strong>📄 arXiv:2612.27335</strong></a> &nbsp; · &nbsp; <a href="https://arxiv.org/pdf/2612.27335"><strong>📥 Paper PDF</strong></a> &nbsp; · &nbsp; <a href="CITATION.bib">📝 Cite this survey (BibTeX)</a></p>
+<p><a href="https://mac-automl.github.io/Awesome-LLM-Compression-and-Acceleration/"><strong>🌐 Interactive website ↗</strong></a> &nbsp; · &nbsp; <a href="README_zh.md">💬 中文导读</a> &nbsp; · &nbsp; <a href="data/references.bib">📚 220 references</a> &nbsp; · &nbsp; <a href="guide/interactions.md">🧩 Interaction map</a></p>
 <a href="guide/library.md"><img width="24%" src="site/nav0.svg" alt="Reading room"></a>
 <a href="guide/benchmarks.md"><img width="24%" src="site/nav1.svg" alt="Benchmarks"></a>
 <a href="guide/figures.md"><img width="24%" src="site/nav2.svg" alt="Figure atlas"></a>
@@ -37,7 +38,7 @@ Select a topic for the papers cited in that section. A paper can appear in multi
 | [**III-D**　Low-rank decomposition](guide/low-rank.md) | [**IV-D**　Adaptive computation](guide/adaptive.md) |
 | [**III-E**　Efficient architectures](guide/architectures.md) | [**IV-E**　Serving systems · shared infrastructure](guide/serving.md) |
 
-[Full taxonomy](assets/en/fig02.png)　 ·　 [15 related surveys](guide/surveys.md)　 ·　 [References CSV](data/references.csv)　 ·　 [BibTeX](data/references.bib)
+[Full taxonomy](assets/en/fig02.png)　 ·　 [15 related surveys](guide/surveys.md)　 ·　 [References CSV](data/references.csv)　 ·　 [Reference list (BibTeX)](data/references.bib)
 
 <details>
 <summary><b>🛠️ Selected implementations from the original teams</b></summary>
@@ -109,6 +110,21 @@ Values come from the studies cited in the survey. The scripts reproduce selected
 
 ## 📖 05　Citation and reuse
 
-If this resource helps your work, cite *Model Compression and Inference Acceleration for Large Language Models: A Survey* by the authors above and link to the [repository](https://github.com/MAC-AutoML/Awesome-LLM-Compression-and-Acceleration). Please cite the original studies when using their results. For a correction, include the figure, reference key and original source in an [issue](https://github.com/MAC-AutoML/Awesome-LLM-Compression-and-Acceleration/issues).
+To cite the [survey](https://arxiv.org/abs/2612.27335), use the entry below or download [CITATION.bib](CITATION.bib).
+
+```bibtex
+@misc{huang2026modelcompression,
+  title         = {{Model Compression and Inference Acceleration for Large Language Models: A Survey}},
+  author        = {Huang, Weizhong and Ma, Yuexiao and Zheng, Xiawu and Cao, Liujuan and Ji, Rongrong},
+  year          = {2026},
+  eprint        = {2612.27335},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  doi           = {10.48550/arXiv.2612.27335},
+  url           = {https://arxiv.org/abs/2612.27335}
+}
+```
+
+Please cite the original studies when using their results. For a correction, include the figure, reference key and original source in an [issue](https://github.com/MAC-AutoML/Awesome-LLM-Compression-and-Acceleration/issues).
 
 The [MIT license](LICENSE) covers the original software in `tools/` and `tests/`. Survey figures and third-party material retain their respective rights.
