@@ -47,6 +47,7 @@ Select a topic for the papers cited in that section. A paper can appear in multi
 - **Context**　[LLMLingua](https://github.com/microsoft/LLMLingua) · [Quest](https://github.com/mit-han-lab/Quest)
 - **Decoding**　[LayerSkip](https://github.com/facebookresearch/LayerSkip) · [EAGLE](https://github.com/SafeAILab/EAGLE)
 - **Serving**　[vLLM](https://github.com/vllm-project/vllm) · [SGLang](https://github.com/sgl-project/sglang)
+- **[ReMynd](https://remyndai.com)** - Desktop app that gives your computer local photographic memory for you and your AI agents. Stored on your computer by default, with local transcription and zero-retention cloud AI endpoints.
 
 Each project has its own license and hardware requirements.
 </details>
